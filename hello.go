@@ -79,11 +79,12 @@ func main() {
 
 	slice1 := original[:3]
 	slice2 := slice1[:]
-	
+
 	slice2 = append(slice2, "Monitor")
 	slice2[0] = "Key Vault"
 
 	fmt.Println(original)
 	fmt.Println(slice1)
 	fmt.Println(slice2)
+	demonstrateMap()
 }
