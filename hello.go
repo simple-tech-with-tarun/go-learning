@@ -29,4 +29,16 @@ func main() {
 	fmt.Println("Deployment approved", deploymentReady && healthCheckPassed)
 	fmt.Println("Deployment can proceed", deploymentReady || healthCheckPassed)
 	fmt.Println("Deployment not ready", !deploymentReady)
+
+	// Control flow
+	cpuUsage := 85
+
+	if cpuUsage >= 90 {
+		fmt.Println("Critical CPU usage")
+	} else if cpuUsage >= 75 {
+		fmt.Println("High CPU usage")
+	} else {
+		fmt.Println("Normal CPU usage")
+	}
+
 }
