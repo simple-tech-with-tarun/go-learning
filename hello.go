@@ -207,4 +207,5 @@ func main() {
 		fmt.Println("Replica Count", vm.ReplicaCount)
 		fmt.Println("Running", vm.Running)
 	}
+	pointer()
 }
