@@ -2,6 +2,13 @@ package main
 
 import "fmt"
 
+type VirtualMachine struct {
+	Name         string
+	CPUUsage     float64
+	ReplicaCount int
+	Running      bool
+}
+
 func main() {
 	// arithmetic operators
 	a := 10
@@ -87,4 +94,105 @@ func main() {
 	fmt.Println(slice1)
 	fmt.Println(slice2)
 	demonstrateMap()
+
+	vm1 := VirtualMachine{
+		Name:         "vm-prod-01",
+		CPUUsage:     75.5,
+		ReplicaCount: 5,
+		Running:      true,
+	}
+
+	fmt.Println("VM Name", vm1.Name)
+	fmt.Println("CPU Usage", vm1.CPUUsage)
+	fmt.Println("Replica Count", vm1.ReplicaCount)
+	fmt.Println("Running", vm1.Running)
+
+	// Update ReplicaCount
+	vm1.ReplicaCount = 100
+
+	fmt.Println("VM Name", vm1.Name)
+	fmt.Println("CPU Usage", vm1.CPUUsage)
+	fmt.Println("Replica Count", vm1.ReplicaCount)
+	fmt.Println("Running", vm1.Running)
+
+	// Update CPUUsage
+	vm1.CPUUsage = 95.5
+
+	fmt.Println("VM Name", vm1.Name)
+	fmt.Println("CPU Usage", vm1.CPUUsage)
+	fmt.Println("Replica Count", vm1.ReplicaCount)
+	fmt.Println("Running", vm1.Running)
+
+	vm2 := VirtualMachine{}
+	fmt.Println("VM Name", vm2.Name)
+	fmt.Println("CPU Usage", vm2.CPUUsage)
+	fmt.Println("Replica Count", vm2.ReplicaCount)
+	fmt.Println("Running", vm2.Running)
+
+	vm2 = VirtualMachine{
+		Name:         "vm-dev-01",
+		CPUUsage:     30.5,
+		ReplicaCount: 1,
+		Running:      true,
+	}
+
+	fmt.Println("VM Name", vm2.Name)
+	fmt.Println("CPU Usage", vm2.CPUUsage)
+	fmt.Println("Replica Count", vm2.ReplicaCount)
+	fmt.Println("Running", vm2.Running)
+
+	vm2.CPUUsage = 10
+
+	fmt.Println("VM Name", vm2.Name)
+	fmt.Println("CPU Usage", vm2.CPUUsage)
+	fmt.Println("Replica Count", vm2.ReplicaCount)
+	fmt.Println("Running", vm2.Running)
+
+	// struct with slice
+
+	vms := []VirtualMachine{
+		{
+			Name:         "vm-prod-01",
+			CPUUsage:     75.5,
+			ReplicaCount: 2,
+			Running:      true,
+		},
+		{
+			Name:         "vm-prod-02",
+			CPUUsage:     45.5,
+			ReplicaCount: 1,
+			Running:      true,
+		},
+		{
+			Name:         "vm-dev-01",
+			CPUUsage:     20.5,
+			ReplicaCount: 1,
+			Running:      false,
+		},
+	}
+	fmt.Println(vms[0].Name)
+	fmt.Println(vms[1].CPUUsage)
+	fmt.Println("VM-0 Replica Count", vms[0].ReplicaCount)
+
+	vms[0].ReplicaCount = 5
+	fmt.Println("VM-0 Replica Count", vms[0].ReplicaCount)
+
+	for index, vm := range vms {
+		fmt.Println("VM Index:", index)
+		fmt.Println("VM Name", vm.Name)
+		fmt.Println("CPU Usage", vm.CPUUsage)
+		fmt.Println("Replica Count", vm.ReplicaCount)
+		fmt.Println("Running", vm.Running)
+	}
+
+	for index := range vms {
+		vms[index].ReplicaCount = 5
+	}
+	for index, vm := range vms {
+		fmt.Println("VM Index:", index)
+		fmt.Println("VM Name", vm.Name)
+		fmt.Println("CPU Usage", vm.CPUUsage)
+		fmt.Println("Replica Count", vm.ReplicaCount)
+		fmt.Println("Running", vm.Running)
+	}
 }
