@@ -195,4 +195,17 @@ func main() {
 		fmt.Println("Replica Count", vm.ReplicaCount)
 		fmt.Println("Running", vm.Running)
 	}
+
+	for index, vm := range vms {
+		vm.ReplicaCount = 10
+		vms[index].CPUUsage = 100
+	}
+	for index, vm := range vms {
+		fmt.Println("VM Index:", index)
+		fmt.Println("VM Name", vm.Name)
+		fmt.Println("CPU Usage", vm.CPUUsage)
+		fmt.Println("Replica Count", vm.ReplicaCount)
+		fmt.Println("Running", vm.Running)
+	}
+	pointer()
 }
