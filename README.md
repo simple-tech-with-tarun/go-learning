@@ -10,8 +10,14 @@ A hands-on Go learning repository focused on programming fundamentals through pr
 - Arithmetic, assignment, comparison, and logical operators
 - Control flow and loops
 - Functions and return values
-- Arrays, slices, and maps
-- Structs, methods, and pointers
+- Arrays and slices
+- Maps and key-value operations
+- Structs and struct slices
+- Iterating over collections using `range`
+
+## Upcoming Topics
+
+- Methods and pointers
 - Interfaces and error handling
 - Go modules and unit testing
 
