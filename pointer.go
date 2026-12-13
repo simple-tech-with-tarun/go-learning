@@ -64,6 +64,15 @@ func structpointer() {
 	fmt.Println("Before:", vm.CPUUsage)
 	vm.updateCPU()
 	fmt.Println("After:", vm.CPUUsage)
+
+	displayResources(vm)
+
+	storage := storageAccount{
+		Name:     "stprodstorage01",
+		Location: "Central India",
+	}
+
+	displayResources(storage)
 }
 
 func updateVM(vm1 VirtualMachine) {
@@ -82,4 +91,22 @@ func (vm VirtualMachine) printDetails() {
 func (vm *VirtualMachine) updateCPU() {
 	vm.CPUUsage = 10
 	vm.printDetails()
+}
+
+type Resource interface {
+	printDetails()
+}
+
+func displayResources(resource Resource) {
+	resource.printDetails()
+}
+
+type storageAccount struct {
+	Name     string
+	Location string
+}
+
+func (s storageAccount) printDetails() {
+	fmt.Println("Storage Account:", s.Name)
+	fmt.Println("Location:", s.Location)
 }
