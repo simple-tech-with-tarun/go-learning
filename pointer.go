@@ -73,6 +73,7 @@ func structpointer() {
 	}
 
 	displayResources(storage)
+
 }
 
 func updateVM(vm1 VirtualMachine) {

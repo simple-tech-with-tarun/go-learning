@@ -208,4 +208,21 @@ func main() {
 		fmt.Println("Running", vm.Running)
 	}
 	pointer()
+	erro()
+
+	rep, err := validateReplicas("vm-prod-10", 10)
+	if err != nil {
+		fmt.Println("Validation failed:", err)
+		return
+	}
+	fmt.Println("Validation Successful")
+	fmt.Println("Replica Count", rep)
+
+	cpu, err2 := validateCPU("vm-prod-10", 120)
+	if err2 != nil {
+		fmt.Println("Validation Failed", err2)
+		return
+	}
+	fmt.Println("Validation Successful")
+	fmt.Println("CPU Usage:", cpu)
 }
