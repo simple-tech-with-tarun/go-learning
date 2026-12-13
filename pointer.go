@@ -59,6 +59,11 @@ func structpointer() {
 	fmt.Println(vm1.Name)
 	fmt.Println(vm1.ReplicaCount)
 
+	vm.printDetails()
+
+	fmt.Println("Before:", vm.CPUUsage)
+	vm.updateCPU()
+	fmt.Println("After:", vm.CPUUsage)
 }
 
 func updateVM(vm1 VirtualMachine) {
@@ -66,4 +71,15 @@ func updateVM(vm1 VirtualMachine) {
 }
 func updateVMByPointer(vm1 *VirtualMachine) {
 	vm1.ReplicaCount = 500
+}
+
+func (vm VirtualMachine) printDetails() {
+	fmt.Println("VM Name:", vm.Name)
+	fmt.Println("CPU Usage:", vm.CPUUsage)
+	fmt.Println("Replica Count:", vm.ReplicaCount)
+	fmt.Println("Running:", vm.Running)
+}
+func (vm *VirtualMachine) updateCPU() {
+	vm.CPUUsage = 10
+	vm.printDetails()
 }
