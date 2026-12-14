@@ -1,6 +1,10 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+
+	"github.com/simple-tech-with-tarun/go-learning/resource"
+)
 
 type VirtualMachine struct {
 	Name         string
@@ -10,6 +14,11 @@ type VirtualMachine struct {
 }
 
 func main() {
+	fmt.Println(resource.GetResourceType("vm"))
+	fmt.Println(resource.GetResourceType("storage"))
+	fmt.Println(resource.GetResourceType("aks"))
+	fmt.Println(resource.GetResourceType("unknown"))
+
 	// arithmetic operators
 	a := 10
 	b := 3
