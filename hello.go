@@ -1,6 +1,10 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+
+	azure "github.com/simple-tech-with-tarun/go-learning/resource"
+)
 
 type VirtualMachine struct {
 	Name         string
@@ -10,6 +14,26 @@ type VirtualMachine struct {
 }
 
 func main() {
+	fmt.Println(azure.GetResourceType("vm"))
+	fmt.Println(azure.GetResourceType("storage"))
+	fmt.Println(azure.GetResourceType("aks"))
+	fmt.Println(azure.GetResourceType("unknown"))
+
+	// Exported and unexported package variables
+	fmt.Println("Default Location:", azure.DefaultLocation)
+	fmt.Println("Default Provider:", azure.GetDefaultProvider())
+
+	// Exported struct and unexported field
+	vm := azure.NewVirtualMachine("vm-prod-01", "Central India")
+
+	fmt.Println("VM Name:", vm.Name)
+	fmt.Println("VM Location:", vm.Location)
+	fmt.Println("VM Status:", vm.GetStatus())
+
+	// Unexported struct field is not read outside the package hence gives compilation error: undefined (cannot refer to unexported field status)
+
+	// fmt.Println(vm.status)
+
 	// arithmetic operators
 	a := 10
 	b := 3
