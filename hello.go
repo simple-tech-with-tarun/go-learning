@@ -14,6 +14,16 @@ type VirtualMachine struct {
 }
 
 func main() {
+	func() {
+		fmt.Println("Anonymous function")
+	}()
+
+	variablefunc := func() {
+		fmt.Println("Variable Anonymous Function")
+	}
+	variablefunc()
+	exefunc(variablefunc)
+
 	fmt.Println(azure.GetResourceType("vm"))
 	fmt.Println(azure.GetResourceType("storage"))
 	fmt.Println(azure.GetResourceType("aks"))
@@ -249,4 +259,8 @@ func main() {
 	}
 	fmt.Println("Validation Successful")
 	fmt.Println("CPU Usage:", cpu)
+
+}
+func exefunc(callback func()) {
+	callback()
 }
