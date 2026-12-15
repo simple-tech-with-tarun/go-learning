@@ -14,6 +14,19 @@ type VirtualMachine struct {
 }
 
 func main() {
+	next := counter()
+
+	fmt.Println("Next:", next())
+	fmt.Println("Next:", next())
+	fmt.Println("Next:", next())
+
+	another := counter()
+
+	fmt.Println("Another:", another())
+	fmt.Println("Another:", another())
+	fmt.Println("Next:", next())
+	fmt.Println("Another:", another())
+
 	func() {
 		fmt.Println("Anonymous function")
 	}()
@@ -263,4 +276,13 @@ func main() {
 }
 func exefunc(callback func()) {
 	callback()
+}
+
+func counter() func() int {
+	count := 0
+
+	return func() int {
+		count++
+		return count
+	}
 }
