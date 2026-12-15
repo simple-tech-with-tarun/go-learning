@@ -27,7 +27,7 @@ func main() {
 	fmt.Println("Another:", another())
 	fmt.Println("Next:", next())
 	fmt.Println("Another:", another())
-
+	deployWithTimeout()
 	func() {
 		fmt.Println("Anonymous function")
 	}()
