@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"fmt"
 
 	azure "github.com/simple-tech-with-tarun/go-learning/resource"
@@ -105,6 +106,12 @@ func main() {
 		}
 		fmt.Println(i)
 	}
+
+	ctx := context.Background()
+	deployResource(ctx)
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	deployResource(ctx)
 
 	resources := []string{"VM", "Key Vault", "Storage"}
 
