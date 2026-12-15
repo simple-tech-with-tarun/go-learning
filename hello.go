@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"time"
 
 	azure "github.com/simple-tech-with-tarun/go-learning/resource"
 )
@@ -272,7 +273,7 @@ func main() {
 	fmt.Println("Validation Successful")
 	fmt.Println("Replica Count", rep)
 
-	cpu, err2 := validateCPU("vm-prod-10", 120)
+	cpu, err2 := validateCPU("vm-prod-10", 12)
 	if err2 != nil {
 		fmt.Println("Validation Failed", err2)
 		return
@@ -280,6 +281,14 @@ func main() {
 	fmt.Println("Validation Successful")
 	fmt.Println("CPU Usage:", cpu)
 
+	ctx1, cancel := context.WithCancel(context.Background())
+	cancel()
+	deployWithContext(ctx1)
+
+	ctx2, cancel := context.WithTimeout(context.Background(), 1*time.Second)
+	defer cancel()
+
+	deployWhileRunning(ctx2)
 }
 func exefunc(callback func()) {
 	callback()
