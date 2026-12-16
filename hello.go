@@ -15,6 +15,17 @@ type VirtualMachine struct {
 	Running      bool
 }
 
+type ResourceInfo struct {
+	Name     string
+	Location string
+}
+
+type VirtualMachine2 struct {
+	ResourceInfo
+	CPUUsage float64
+	Running  bool
+}
+
 func main() {
 	next := counter()
 
@@ -289,6 +300,20 @@ func main() {
 	defer cancel()
 
 	deployWhileRunning(ctx2)
+
+	vm5 := VirtualMachine2{
+		ResourceInfo: ResourceInfo{
+			Name:     "vm-prod-15",
+			Location: "East US",
+		},
+		CPUUsage: 85.2,
+		Running:  true,
+	}
+
+	fmt.Println(vm5.Name)
+	fmt.Println(vm5.Location)
+	fmt.Println(vm5.CPUUsage)
+	fmt.Println(vm5.Running)
 }
 func exefunc(callback func()) {
 	callback()
