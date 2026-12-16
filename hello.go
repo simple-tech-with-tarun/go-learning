@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"time"
 
@@ -24,6 +25,15 @@ type VirtualMachine2 struct {
 	ResourceInfo
 	CPUUsage float64
 	Running  bool
+}
+
+type JsonResourceInfo struct {
+	Name     string `json:"name"`
+	Location string `json:"location"`
+}
+type VirtualMJson struct {
+	JsonResourceInfo
+	CPUUsage float64 `json:"cpuusage"`
 }
 
 func main() {
@@ -314,6 +324,49 @@ func main() {
 	fmt.Println(vm5.Location)
 	fmt.Println(vm5.CPUUsage)
 	fmt.Println(vm5.Running)
+
+	jsonData, errJ := json.MarshalIndent(vm5, "", " ")
+	if errJ != nil {
+		fmt.Println("JSON Encoding failed:", errJ)
+		return
+	}
+	fmt.Println(jsonData)
+	fmt.Println(string(jsonData))
+
+	vm6 := VirtualMJson{
+		JsonResourceInfo: JsonResourceInfo{
+			Name:     "vm-prod-j",
+			Location: "Central J",
+		},
+		CPUUsage: 90.9,
+	}
+	fmt.Println(vm6.Name)
+	fmt.Println(vm6.Location)
+	fmt.Println(vm6.CPUUsage)
+
+	jsonData2, errJ := json.MarshalIndent(vm6, "", "  ")
+
+	if errJ != nil {
+		fmt.Println("JSON Encoding failed:", errJ)
+		return
+	}
+	fmt.Println(string(jsonData2))
+
+	jsonInput := `{
+	"name": "vm-prod-20",
+    "location": "West Europe",
+    "cpuusage": 65.5
+	}`
+	var vm7 VirtualMJson
+
+	err7 := json.Unmarshal([]byte(jsonInput), &vm7)
+	if err7 != nil {
+		fmt.Println("JSON Decoding failed:", err7)
+		return
+	}
+	fmt.Println(vm7.Name)
+	fmt.Println(vm7.Location)
+	fmt.Println(vm7.CPUUsage)
 }
 func exefunc(callback func()) {
 	callback()
